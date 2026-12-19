@@ -1,0 +1,17 @@
+--- a/app/release.py
++++ b/app/release.py
+@@ -1,2 +1,2 @@
+ """Release scope is fixed in source and cannot be enabled by an environment flag."""
+-ADDITIONAL_FILMS = False
++ADDITIONAL_FILMS = True
+--- a/docs/openapi.json
++++ b/docs/openapi.json
+@@ -3,7 +3,7 @@
+   "info": {
+     "title": "Ashmith Creations",
+     "description": "Public portfolio and private publishing operations. Use a session cookie and matching CSRF header for private mutations.",
+-    "version": "1.0"
++    "version": "2.0"
+   },
+   "paths": {
+     "/health/live": {

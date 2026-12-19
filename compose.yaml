@@ -1,0 +1,45 @@
+name: ashmith-creations
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATA_DIR: /var/lib/portfolio
+    DATABASE_URL: ${DATABASE_URL:?Provide the matching PostgreSQL connection string}
+  volumes:
+    - portfolio_data:/var/lib/portfolio
+    - ./private-config:/run/portfolio:ro
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a fresh database password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  web:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import socket; socket.create_connection(('127.0.0.1',8000),3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *app
+    command: ["python","-m","app.manage","worker"]
+volumes:
+  portfolio_data:
+  postgres_data:

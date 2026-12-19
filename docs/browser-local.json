@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Responsive home 320 px",
+      "detail": "178, 310, 442, 574 px card tops"
+    },
+    {
+      "name": "Responsive home 390 px",
+      "detail": "187, 331, 475, 619 px card tops"
+    },
+    {
+      "name": "Responsive home 600 px",
+      "detail": "217, 405, 593, 781 px card tops"
+    },
+    {
+      "name": "Responsive home 768 px",
+      "detail": "279, 279, 661, 661 px card tops"
+    },
+    {
+      "name": "Responsive home 1024 px",
+      "detail": "297, 297, 297, 297 px card tops"
+    },
+    {
+      "name": "Responsive home 1280 px",
+      "detail": "334, 334, 334, 334 px card tops"
+    },
+    {
+      "name": "Responsive home 1440 px",
+      "detail": "362, 362, 362, 362 px card tops"
+    },
+    {
+      "name": "Public navigation",
+      "detail": "Four mobile cards open their own section and return home"
+    },
+    {
+      "name": "Admin sign-in",
+      "detail": "Real login form and protected dashboard"
+    },
+    {
+      "name": "Mixed project publishing",
+      "detail": "Image upload, YouTube link, draft, private preview, explicit publish and public deep link"
+    },
+    {
+      "name": "Unpublish and restore",
+      "detail": "Last release restored and newer private title preserved"
+    },
+    {
+      "name": "Stark editor",
+      "detail": "Saved a character, photograph and Instagram trailer through the film form"
+    },
+    {
+      "name": "YouTube and Instagram editors",
+      "detail": "Published a YouTube card and Instagram cards with both supported destinations"
+    },
+    {
+      "name": "Settings and sign-out",
+      "detail": "Owner settings published and private access revoked"
+    },
+    {
+      "name": "Provider activation and enquiry",
+      "detail": "Tap-to-load, original link, detectable error and Unicode WhatsApp draft"
+    },
+    {
+      "name": "Mobile homepage settings",
+      "detail": "Published biography and general contact handoff"
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+}

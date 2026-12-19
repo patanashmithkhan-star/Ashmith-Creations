@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080505">
+  <meta name="aggregates" content="{{ boot.analytics|yesno:'1,0' }}">
+  {% if private %}<meta name="robots" content="noindex,nofollow"><meta name="csrf-token" content="{{ csrf }}">{% endif %}
+  <title>{{ title }} · Ashmith Creations</title>
+  <link rel="icon" href="/static/monogram.svg">
+  <link rel="preload" href="/static/build/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/site.css?v={{ version }}">
+  <script type="module" src="/static/build/portfolio.js?v={{ version }}"></script>
+</head>
+<body class="{% if admin %}studio{% else %}public{% endif %}{% if home %} is-home{% endif %}">
+  <div id="root">
+    {% if fallback %}<main id="main">{{ fallback|safe }}</main>{% else %}<noscript>Enable JavaScript to use the publishing panel.</noscript>{% endif %}
+  </div>
+  {{ boot|json_script:"portfolio-data" }}
+</body>
+</html>

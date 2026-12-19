@@ -1,0 +1,14 @@
+import { existsSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+process.chdir(fileURLToPath(new URL("../", import.meta.url)));
+const local = process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python";
+const python = process.env.PYTHON || (existsSync(local) ? local : "python");
+const args = process.argv.slice(2);
+const qa = args[0] === "--qa";
+if (qa) args.shift();
+const command = qa ? ["tests.browser_lab", "--output", "docs/browser-local.json"] : ["app.preview"];
+const child = spawn(python, ["-m", ...command, ...args], { stdio: "inherit" });
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => child.kill(sig));
+child.on("error", error => { console.error(error.message); process.exitCode = 1; });
+child.on("exit", code => { process.exitCode = code ?? 1; });

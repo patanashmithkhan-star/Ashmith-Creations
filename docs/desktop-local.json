@@ -1,0 +1,38 @@
+{
+  "status": "measured",
+  "samples": [
+    {
+      "ms": 624,
+      "width": 1363,
+      "height": 988,
+      "visibility": "visible"
+    },
+    {
+      "ms": 612,
+      "width": 1363,
+      "height": 988,
+      "visibility": "visible"
+    },
+    {
+      "ms": 532,
+      "width": 1363,
+      "height": 988,
+      "visibility": "visible"
+    },
+    {
+      "ms": 604,
+      "width": 1363,
+      "height": 988,
+      "visibility": "visible"
+    },
+    {
+      "ms": 540,
+      "width": 1363,
+      "height": 988,
+      "visibility": "visible"
+    }
+  ],
+  "median_ms": 604,
+  "profile": "Independent top-level Chrome navigations,  shared 1.6 Mbps server response link, 150 ms request delay, cold URLs, no CPU emulation, no provider playback.",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+}

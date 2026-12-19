@@ -1,0 +1,1 @@
+"""Django migration entry points."""

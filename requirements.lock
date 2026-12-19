@@ -1,0 +1,18 @@
+# CPython 3.12, local service and private filesystem adapter.
+annotated-types==0.8.0
+cffi==2.1.1
+click==8.4.2
+cryptography==50.0.0
+h11==0.16.0
+pillow==13.0.0
+pycparser==3.0
+pydantic==2.13.4
+pydantic-core==2.46.4
+typing-extensions==4.16.0
+typing-inspection==0.4.3
+uvicorn==0.52.1
+colorama==0.4.6 ; platform_system == "Windows"
+Django==5.2.20
+asgiref==3.14.0
+sqlparse==0.6.1
+tzdata==2025.2 ; platform_system == "Windows"

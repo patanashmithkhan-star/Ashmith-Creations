@@ -1,0 +1,21 @@
+{
+  "profile": "Loopback HTTP/1.1, Uvicorn, SQLite WAL, 20 clients, 0.32 s think time per reader. Synthetic media, no provider requests.",
+  "duration_seconds": 300.33,
+  "concurrent_readers": 20,
+  "published": {
+    "youtube": 100,
+    "instagram": 100,
+    "projects": 50
+  },
+  "requests": 18304,
+  "non_200_or_transport_errors": 0,
+  "pagination_complete_unique": true,
+  "requests_per_second": 60.95,
+  "latency_ms": {
+    "p50": 5.18,
+    "p95": 19.24,
+    "p99": 49.66,
+    "max": 156.47
+  },
+  "combined_server_and_load_driver_peak_rss_mib": 134.1
+}

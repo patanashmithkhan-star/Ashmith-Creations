@@ -21,4 +21,4 @@ COPY docs/openapi.json docs/openapi.json
 COPY manage.py ./
 USER portfolio
 EXPOSE 8000
-CMD ["python","-m","uvicorn","app.asgi:app","--host","0.0.0.0","--port","8000","--no-access-log","--no-proxy-headers"]
+CMD ["sh", "-c", "exec python -m uvicorn app.asgi:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log --no-proxy-headers"]

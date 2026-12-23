@@ -13,14 +13,13 @@ class Storage:
         if cfg.store=="s3":
             import boto3
             from botocore.config import Config
-            self.s3=boto3.client("s3",endpoint_url=cfg.endpoint or None,config=Config(connect_timeout=4,read_timeout=8,retries={"max_attempts":2}))
-    def key(self,id_,variant):
+            self.s3 = boto3.client("s3",endpoint_url=cfg.endpoint or None,config=Config(connect_timeout=4,read_timeout=8,retries={"max_attempts": 2},s3={"addressing_style": "virtual"}))
         if not re.fullmatch(r"[a-f0-9]{32}",id_) or variant not in ("display","thumb"):
             raise ValueError("Invalid derivative key")
         return "images/"+id_+"/"+variant+".webp"
     def put(self,id_,variant,blob):
         key=self.key(id_,variant)
-        if self.s3:self.s3.put_object(Bucket=self.cfg.bucket,Key=key,Body=blob,ContentType="image/webp",ServerSideEncryption="AES256");return
+        if self.s3:self.s3.put_object(Bucket=self.cfg.bucket,Key=key,Body=blob,ContentType="image/webp");return
         dest=self.root/key;dest.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
         temp=dest.with_suffix("."+uid()+".tmp")
         try:
